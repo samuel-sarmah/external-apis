@@ -2,10 +2,51 @@
 
 <% content_for :title, "Static pages" %>
 
-<h1>Static pages</h1>
+<h1>Pexels collection Viewer</h1>
 
 <div id="static_pages">
-  <% @static_pages.each do |static_page| %>
-    <%= render static_page %>
+  <%= form_with url: static_pages_path, method: :get, local: true do |form| %>
+    <div>
+      <%= form.label :collection_id, "Pexels Collection ID" %>
+      <%= form.text_field :collection_id,
+            value: @collection_id,
+            placeholder: "Enter your Pexels collection ID" %>
+    </div>
+
+    <%= form.submit "Load collection" %>
+  <% end %>
+
+  <!-- Photos display -->
+  <% if @collection_id.present? %>
+    <div>
+      <h2>
+        Your beautiful art gallery from collection: <%= @collection_id %>
+      </h2>
+
+      <% if @photos.present? %>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+          <% @photos.each do |photo| %>
+            <div style="border: 1px solid #ddd; padding: 10px; border-radius: 8px;">
+              <% if photo['src'] && photo['src']['medium'] %>
+                <%= image_tag photo['src']['medium'], 
+                    alt: "Photo by #{photo['photographer'] || 'Unknown'}", 
+                    style: "width: 100%; height: auto; border-radius: 4px;" %>
+                <p><strong>Photographer:</strong> <%= photo['photographer'] || 'Unknown' %></p>
+                <% if photo['alt'].present? %>
+                  <p><strong>Description:</strong> <%= photo['alt'] %></p>
+                <% end %>
+              <% else %>
+                <p>Photo data unavailable</p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div>
+          <p>No photos found in  this collection or invalid collection ID</p>
+          <p>Please check and make sure the collection is public and you have the correct ID.</p>
+        </div>
+      <% end %>
+    </div>
   <% end %>
 </div>
