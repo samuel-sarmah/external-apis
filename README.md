@@ -21,7 +21,7 @@ A Rails application that integrates with the Pexels API to display photos from p
 
 ### 1. Clone the repository
 ```bash
-git clone <repository-url>
+git clone git@github.com:samuel-sarmah/external-apis.git
 cd external-apis
 ```
 
